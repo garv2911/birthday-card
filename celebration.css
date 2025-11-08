@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0e0e0e 0%, #000 100%);
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Animated gradient background overlay */
+.celebration-bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(45deg, #0e0e0e, #201a00, #2a1f00, #0e0e0e);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  z-index: -2;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Content container */
+.content {
+  text-align: center;
+  z-index: 2;
+}
+
+.glow-text {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: #e6b800;
+  text-shadow: 0 0 15px rgba(230, 184, 0, 0.6),
+               0 0 30px rgba(230, 184, 0, 0.3);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,100% { text-shadow: 0 0 15px rgba(230,184,0,0.7); }
+  50% { text-shadow: 0 0 30px rgba(230,184,0,1); }
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: #f3f3f3;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+/* Floating balloons */
+.balloons {
+  position: relative;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.balloon {
+  width: 60px;
+  height: 80px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--color);
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+  box-shadow: inset -4px -8px 10px rgba(0,0,0,0.3);
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 60px;
+  background: #555;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-40px) rotate(-2deg); }
+}
+
+/* Back button */
+.back-btn {
+  margin-top: 50px;
+  background: transparent;
+  color: #e6b800;
+  border: 2px solid #e6b800;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #e6b800;
+  color: #000;
+  box-shadow: 0 0 25px rgba(230, 184, 0, 0.7);
+}
+
+/* Confetti canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}

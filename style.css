@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top left, #0b0b0b, #000);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Background Particles Canvas */
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+#particles {
+  width: 100%;
+  height: 100%;
+}
+
+/* Card Layout */
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(230, 184, 0, 0.3);
+  border-radius: 20px;
+  padding: 40px 60px;
+  max-width: 900px;
+  width: 90%;
+  box-shadow: 0 0 30px rgba(230, 184, 0, 0.15);
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Portrait Section */
+.photo-section {
+  position: relative;
+  margin: 10px 30px;
+}
+
+.photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #e6b800;
+  box-shadow: 0 0 20px rgba(230, 184, 0, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(230, 184, 0, 0.6);
+}
+
+/* Glowing spotlight around photo */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 184, 0, 0.15), transparent 70%);
+  filter: blur(15px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Text Content */
+.content {
+  text-align: center;
+  max-width: 500px;
+  animation: slideUp 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #e6b800;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(230, 184, 0, 0.5);
+}
+
+.tagline {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #f0f0f0;
+  margin-bottom: 10px;
+}
+
+.message {
+  color: #d6d6d6;
+  line-height: 1.6;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  margin: 15px 0 25px;
+}
+
+/* Button */
+.cheers-btn {
+  position: relative;
+  background: transparent;
+  color: #e6b800;
+  border: 2px solid #e6b800;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cheers-btn:hover {
+  background: #e6b800;
+  color: #000;
+  box-shadow: 0 0 30px rgba(230, 184, 0, 0.6);
+}
+
+.ripple {
+  position: absolute;
+  transform: scale(0);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: rippleEffect 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Signature */
+.signature {
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+
+  .photo {
+    width: 180px;
+    height: 180px;
+  }
+
+  .message {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .photo {
+    width: 150px;
+    height: 150px;
+  }
+  .content {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+}
+
+.next-page-btn {
+  display: inline-block;
+  margin-top: 25px;
+  color: #e6b800;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.next-page-btn:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(230,184,0,0.7);
+}
